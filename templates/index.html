@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Performance Predictor</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f172a,#1e293b,#0f172a);
+min-height:100vh;
+overflow-x:hidden;
+color:white;
+}
+
+body::before{
+content:'';
+position:fixed;
+width:600px;
+height:600px;
+background:#3b82f6;
+border-radius:50%;
+filter:blur(180px);
+top:-200px;
+left:-200px;
+opacity:.3;
+}
+
+body::after{
+content:'';
+position:fixed;
+width:500px;
+height:500px;
+background:#9333ea;
+border-radius:50%;
+filter:blur(180px);
+bottom:-200px;
+right:-150px;
+opacity:.3;
+}
+
+.hero{
+padding:40px;
+text-align:center;
+}
+
+.hero h1{
+font-size:3rem;
+font-weight:700;
+}
+
+.hero span{
+color:#60a5fa;
+}
+
+.hero p{
+margin-top:15px;
+font-size:18px;
+opacity:.9;
+}
+
+.container{
+width:95%;
+max-width:1300px;
+margin:auto;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px;
+padding-bottom:50px;
+}
+
+.glass{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.1);
+border-radius:25px;
+padding:30px;
+box-shadow:0 8px 32px rgba(0,0,0,.4);
+}
+
+.image-section img{
+width:100%;
+height:250px;
+object-fit:cover;
+border-radius:20px;
+margin-bottom:20px;
+transition:.4s;
+}
+
+.image-section img:hover{
+transform:scale(1.03);
+}
+
+form{
+display:flex;
+flex-direction:column;
+}
+
+label{
+margin-top:12px;
+margin-bottom:5px;
+font-weight:500;
+}
+
+input,select{
+padding:14px;
+border:none;
+outline:none;
+border-radius:12px;
+background:rgba(255,255,255,.1);
+color:white;
+font-size:15px;
+}
+
+option{
+color:black;
+}
+
+button{
+margin-top:25px;
+padding:15px;
+font-size:18px;
+font-weight:600;
+border:none;
+border-radius:15px;
+cursor:pointer;
+background:linear-gradient(45deg,#3b82f6,#9333ea);
+color:white;
+transition:.4s;
+}
+
+button:hover{
+transform:translateY(-4px);
+box-shadow:0 10px 20px rgba(0,0,0,.4);
+}
+
+.result{
+margin-top:25px;
+padding:20px;
+border-radius:15px;
+background:rgba(16,185,129,.2);
+border:1px solid #10b981;
+text-align:center;
+font-size:24px;
+font-weight:bold;
+animation:fade 1s;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.about{
+margin-top:20px;
+line-height:1.8;
+font-size:15px;
+}
+
+.footer{
+text-align:center;
+padding:20px;
+font-size:18px;
+font-weight:600;
+color:#60a5fa;
+}
+
+@media(max-width:900px){
+
+.container{
+grid-template-columns:1fr;
+}
+
+.hero h1{
+font-size:2.2rem;
+}
+
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="hero">
+
+<h1>📚 Student Performance <span>Prediction System</span></h1>
+
+<p>
+Predict student performance using Machine Learning and Multiple Linear Regression
+</p>
+
+</div>
+
+<div class="container">
+
+<div class="glass image-section">
+
+<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200" alt="Students">
+
+<img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200" alt="Study">
+
+<div class="about">
+
+<h2>👨‍💻 Developed By Saivarun</h2>
+
+<br>
+
+<p>
+This Machine Learning project predicts a student's Performance Index
+using Multiple Linear Regression.
+</p>
+
+<br>
+
+<p>
+The prediction is based on:
+</p>
+
+<ul style="padding-left:20px; margin-top:10px;">
+<li>Hours Studied</li>
+<li>Previous Scores</li>
+<li>Extracurricular Activities</li>
+<li>Sleep Hours</li>
+<li>Question Papers Practiced</li>
+</ul>
+
+<br>
+
+<p>
+The goal is to help students understand how various factors
+influence academic performance and make better study decisions.
+</p>
+
+</div>
+
+</div>
+
+<div class="glass">
+
+<h2 style="text-align:center;">🎯 Predict Student Score</h2>
+
+<form action="/predict" method="POST">
+
+<label>Hours Studied</label>
+<input type="number" step="0.01" name="hours_studied" required>
+
+<label>Previous Scores</label>
+<input type="number" step="0.01" name="previous_scores" required>
+
+<label>Extracurricular Activities</label>
+<select name="extracurricular">
+<option value="1">Yes</option>
+<option value="0">No</option>
+</select>
+
+<label>Sleep Hours</label>
+<input type="number" step="0.01" name="sleep_hours" required>
+
+<label>Question Papers Practiced</label>
+<input type="number" step="0.01" name="question_papers" required>
+
+<button type="submit">
+🚀 Predict Performance
+</button>
+
+</form>
+
+{% if prediction %}
+
+<div class="result">
+
+🎓 Predicted Performance Index
+
+<br><br>
+
+{{ prediction }}
+
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+<div class="footer">
+
+Made with ❤️ by Saivarun | Machine Learning Project
+
+</div>
+
+<script>
+
+const inputs=document.querySelectorAll("input");
+
+inputs.forEach(input=>{
+
+input.addEventListener("focus",()=>{
+input.style.boxShadow="0 0 20px #3b82f6";
+});
+
+input.addEventListener("blur",()=>{
+input.style.boxShadow="none";
+});
+
+});
+
+</script>
+
+</body>
+</html>
